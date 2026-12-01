@@ -1,10 +1,10 @@
 #include <gtest/gtest.h>
 #include <limits>
-#include <base.hpp>
+#include <base_vallet.hpp>
 
 class BaseTest : public ::testing::Test {
 protected:
-    Base b;
+    BaseVallet b;
 };
 
 // ---------- get_balance ----------
@@ -118,7 +118,7 @@ TEST_F(BaseTest, MinusZeroIsNoop) {
 }
 
 // ---------- наследование (проверка protected-поля) ----------
-class DerivedProbe : public Base {
+class DerivedProbe : public BaseVallet {
 public:
     int peek() const { return balance_; }
 };
