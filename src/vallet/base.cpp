@@ -1,6 +1,5 @@
 #include <base.hpp>
 
-
 auto Base::get_balance() const noexcept -> float {
     return balance_;
 }

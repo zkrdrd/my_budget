@@ -15,8 +15,8 @@ public:
         std::string to; // transaction to
         float amount; // Amount transaction
         std::string description; // Descrition transaction
-        float amount_from; // Balance value 'from' transaction
-        float amount_to; // Balance value 'to' transaction 
+        float balance_from; // Balance value 'from' transaction
+        float balance_to; // Balance value 'to' transaction 
         std::string created_date; // Transaction created date and time
     }; // Transaction
         
@@ -27,6 +27,8 @@ public:
     auto minus_balance( float value ) noexcept -> float; 
     
     auto print_transactions() noexcept -> void;
+
+    auto print_tansaction( float value ) noexcept -> void;
 
 private:
 
