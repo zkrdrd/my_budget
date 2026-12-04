@@ -1,0 +1,1 @@
+#define VALLET_INFO_ITERATOR std::map< std::string, ValletInfo >::iterator 

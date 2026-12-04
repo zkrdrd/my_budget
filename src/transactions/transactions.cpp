@@ -1,13 +1,9 @@
-#include <base_vallet.hpp>
-#include <chrono>
-#include <iostream>
-#include <format>
-#include <print>
+#include <transactions.hpp>
 
-auto BaseVallet::add_transactions( float value ) noexcept -> void
+auto Transactions::add_transactions( float value ) noexcept -> void
 {
     auto curent_time    = std::chrono::floor< std::chrono::seconds > ( std::chrono::system_clock::now() );
-    auto map_count      = BaseVallet::transactions.size() + 1;
+    auto map_count      = Transactions::transactions.size() + 1;
 
     Transaction transaction;
 
@@ -24,7 +20,7 @@ auto BaseVallet::add_transactions( float value ) noexcept -> void
 } // add_transactions()
 
 
-auto BaseVallet::print_transactions() noexcept -> void
+auto Transactions::print_transactions() noexcept -> void
 {
     std::println( "\nИстория транзакций" );
     for ( const auto& [ id, transaction ] : transactions )
@@ -33,7 +29,7 @@ auto BaseVallet::print_transactions() noexcept -> void
     }
 }
 
-auto BaseVallet::print_tansaction( float value ) noexcept -> void
+auto Transactions::print_tansaction( float value ) noexcept -> void
 {
     auto transaction = transactions.find( value );
     if (transaction != transactions.end()) 
@@ -47,27 +43,4 @@ auto BaseVallet::print_tansaction( float value ) noexcept -> void
         std::println( "\tBalance to:    {}", transaction->second.balance_to );
         std::println( "\tCreation date: {}", transaction->second.created_date );
     }
-}
-
-auto BaseVallet::set_balance( float value ) noexcept -> float
-{
-    auto new_balance = Base::set_balance( value );
-    add_transactions( value);
-    return new_balance;
-}
-
-
-auto BaseVallet::add_balance( float value ) noexcept -> float
-{
-    auto new_balance = Base::add_balance( value );
-    add_transactions( value );
-    return new_balance;
-}
-
-
-auto BaseVallet::minus_balance( float value ) noexcept -> float
-{
-    auto new_balance = Base::minus_balance( value );
-    add_transactions( value);
-    return new_balance;
 }
